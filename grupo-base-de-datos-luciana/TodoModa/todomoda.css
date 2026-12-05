@@ -1,0 +1,36 @@
+/* Colores de TODOMODA (encima de Bootstrap) */
+body { background-color: #f7f7f7; }
+
+.navbar-todomoda { background-color: #ff8fab; }
+.navbar-todomoda .navbar-brand,
+.navbar-todomoda .nav-link { color: white; }
+.navbar-todomoda .nav-link:hover { text-decoration: underline; }
+
+.portada { background-color: #ff8fab; }
+.footer-todomoda { background-color: #ff8fab; }
+
+.titulo {
+    color: #ff4d6d;
+    border-left: 5px solid #ff8fab;
+    padding-left: 10px;
+    margin-bottom: 20px;
+}
+
+.btn-todomoda { background-color: #ff8fab; color: white; }
+.btn-todomoda:hover { background-color: #ff4d6d; color: white; }
+
+.card-todomoda { border: none; 
+    box-shadow: 0 2px 5px #db8eb9; background-color: #ff8fab ; }
+.card-todomoda:hover { transform: translateY(-4px); }
+.card-title { color: #ffffff; font-size: 16px; }
+.icono { width: 200px; height: 200px; object-fit: contain; }
+
+thead th { background-color: #ff8fab !important; color: white !important; }
+.etiqueta { color: #ff4d6d; font-weight: bold; }
+table a { color: #ff4d6d; font-weight: bold; text-decoration: none; }
+.alert-success {
+    background-color: #d1e7dd;
+    color: #0f5132;
+    border-color: #badbcc;
+}
+
