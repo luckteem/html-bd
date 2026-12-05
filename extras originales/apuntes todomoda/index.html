@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<!-- DOCTYPE: le avisa al navegador que esto es una página web moderna (HTML5) -->
+<html lang="es">
+<!-- <html> abre la página. lang="es" indica que el idioma es español -->
+<head>
+    <!-- HEAD: información de la página que NO se ve (título, estilos, etc.) -->
+
+    <!-- charset UTF-8: para que se vean bien las tildes y la ñ -->
+    <meta charset="UTF-8">
+
+    <!-- viewport: hace que la página se adapte al ancho del celular -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- title: el texto que aparece en la pestaña del navegador -->
+    <title>Inicio - TODOMODA</title>
+
+    <!-- Bootstrap: librería de estilos ya hecha (botones, tablas, menú...). Se descarga de internet -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Nuestro propio CSS (colores rosas). Va DESPUÉS de Bootstrap para poder cambiarle los colores -->
+    <link href="todomoda.css" rel="stylesheet">
+</head>
+
+<!-- BODY: todo lo que se ve en la pantalla -->
+<body>
+
+    <!-- ========== MENÚ ========== -->
+    <!-- nav: barra de navegación. navbar-expand-lg = se ve completa en pantallas grandes y se pliega en el celular -->
+    <nav class="navbar navbar-expand-lg navbar-todomoda">
+        <!-- container: centra el contenido y le da márgenes a los costados -->
+        <div class="container">
+            <!-- navbar-brand: el nombre de la tienda. Al tocarlo vuelve al inicio. fw-bold = letra en negrita -->
+            <a class="navbar-brand fw-bold" href="index.html">TODOMODA</a>
+
+            <!-- Botón de las 3 rayitas (solo se ve en el celular). Al tocarlo abre o cierra el menú con id="menu" -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Esta parte es la que se esconde y se muestra con el botón de arriba -->
+            <div class="collapse navbar-collapse" id="menu">
+                <!-- ul: lista de enlaces. ms-auto = los empuja hacia la derecha -->
+                <ul class="navbar-nav ms-auto">
+                    <!-- li: un elemento de la lista. a href="...": enlace que lleva a otra página -->
+                    <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="catalogo_general.html">Catálogo</a></li>
+                    <li class="nav-item"><a class="nav-link" href="accesorios.html">Accesorios</a></li>
+                    <li class="nav-item"><a class="nav-link" href="etiquetas_caracteristicas.html">#Hashtags</a></li>
+                    <li class="nav-item"><a class="nav-link" href="marcas_colaboracion.html">Colaboraciones</a></li>
+                    <li class="nav-item"><a class="nav-link" href="seccion_infantil.html">Infantil</a></li>
+
+                    <!-- Estos dos se ven cuando NO iniciaste sesión. El id sirve para que el JavaScript de abajo los encuentre -->
+                    <li class="nav-item" id="menu-login"><a class="nav-link" href="login.php">Iniciar sesión</a></li>
+                    <li class="nav-item" id="menu-registro"><a class="nav-link" href="registro.php">Crear cuenta</a></li>
+
+                    <!-- Este está oculto (d-none = display none) y aparece cuando SÍ iniciaste sesión.
+                         El span vacío se rellena con tu nombre desde JavaScript -->
+                    <li class="nav-item d-none" id="menu-logout"><a class="nav-link" href="logout.php">Cerrar sesión (<span id="nombre-usuario"></span>)</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========== CONTENIDO DE LA PÁGINA ========== -->
+    <!-- PORTADA: franja rosa grande con el nombre de la tienda -->
+    <!-- text-center = centrado, text-white = letra blanca, py-5 = mucho espacio arriba y abajo -->
+    <div class="portada text-center text-white py-5">
+        <!-- h1: el título más importante de la página. display-4 = letra grande, fw-bold = negrita -->
+        <h1 class="display-4 fw-bold">TODOMODA</h1>
+        <!-- p lead: párrafo destacado, un poco más grande que el normal -->
+        <p class="lead">Accesorios, make up, peluches y mucho más</p>
+    </div>
+
+    <!-- CATEGORÍAS -->
+    <div class="container mt-4">
+        <h2 class="titulo">Categorías</h2>
+
+        <!-- GRILLA DE TARJETAS (sistema de columnas de Bootstrap):
+             row = fila; row-cols-2 = 2 tarjetas por fila en celular, row-cols-md-3 = 3 en pantalla mediana,
+             row-cols-lg-5 = 5 en pantalla grande; g-3 = espacio entre tarjetas.
+             Cada "col" de abajo es una tarjeta. Todas tienen la misma estructura:
+               - a href: toda la tarjeta es un enlace a la página de esa categoría
+               - card: la tarjeta (h-100 = todas del mismo alto, card-todomoda = nuestro estilo rosa)
+               - card-body: el interior de la tarjeta
+               - img: la foto, h5: el nombre de la categoría, p: cuántos registros tiene -->
+        <div class="row row-cols-2 row-cols-md-3 row-cols-lg-5 g-3">
+            <!-- Tarjeta: 1. Catálogo General -->
+            <div class="col">
+                <a href="catalogo_general.html" class="text-decoration-none">
+                    <div class="card h-100 text-center card-todomoda">
+                        <div class="card-body">
+                            <img src="img/catalogo.png" class="icono" alt="1. Catálogo General">
+                            <h5 class="card-title">1. Catálogo General</h5>
+                            <p class="card-text text-muted">11 registros</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <!-- Tarjeta: 2. Accesorios -->
+            <div class="col">
+                <a href="accesorios.html" class="text-decoration-none">
+                    <div class="card h-100 text-center card-todomoda">
+                        <div class="card-body">
+                            <img src="img/Accesorios.png" class="icono" alt="2. Accesorios">
+                            <h5 class="card-title">2. Accesorios</h5>
+                            <p class="card-text text-muted">7 registros</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <!-- Tarjeta: 3. Etiquetas Características -->
+            <div class="col">
+                <a href="etiquetas_caracteristicas.html" class="text-decoration-none">
+                    <div class="card h-100 text-center card-todomoda">
+                        <div class="card-body">
+                            <img src="img/etiquetas_caracteristicas.png" class="icono" alt="3. Etiquetas Características">
+                            <h5 class="card-title">3. Etiquetas Características</h5>
+                            <p class="card-text text-muted">8 registros</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <!-- Tarjeta: 4. Marcas de Colaboración -->
+            <div class="col">
+                <a href="marcas_colaboracion.html" class="text-decoration-none">
+                    <div class="card h-100 text-center card-todomoda">
+                        <div class="card-body">
+                            <img src="img/marcas_colaboracion.png" class="icono" alt="4. Marcas de Colaboración">
+                            <h5 class="card-title">4. Marcas de Colaboración</h5>
+                            <p class="card-text text-muted">7 registros</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <!-- Tarjeta: 5. Sugerencias de Regalo -->
+            <div class="col">
+                <a href="sugerencias_regalo.html" class="text-decoration-none">
+                    <div class="card h-100 text-center card-todomoda">
+                        <div class="card-body">
+                            <img src="img/sugerencias_regalo.png" class="icono" alt="5. Sugerencias de Regalo">
+                            <h5 class="card-title">5. Sugerencias de Regalo</h5>
+                            <p class="card-text text-muted">5 registros</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <!-- Tarjeta: 6. Sección Infantil -->
+            <div class="col">
+                <a href="seccion_infantil.html" class="text-decoration-none">
+                    <div class="card h-100 text-center card-todomoda">
+                        <div class="card-body">
+                            <img src="img/seccion_infantil.png" class="icono" alt="6. Sección Infantil">
+                            <h5 class="card-title">6. Sección Infantil</h5>
+                            <p class="card-text text-muted">8 registros</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <!-- Tarjeta: 7. Carteras y Mochilas -->
+            <div class="col">
+                <a href="carteras_mochilas.html" class="text-decoration-none">
+                    <div class="card h-100 text-center card-todomoda">
+                        <div class="card-body">
+                            <img src="img/carteras_mochilas.png" class="icono" alt="7. Carteras y Mochilas">
+                            <h5 class="card-title">7. Carteras y Mochilas</h5>
+                            <p class="card-text text-muted">7 registros</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <!-- Tarjeta: 8. Biyutería -->
+            <div class="col">
+                <a href="biyuteria.html" class="text-decoration-none">
+                    <div class="card h-100 text-center card-todomoda">
+                        <div class="card-body">
+                            <img src="img/biyuteria.png" class="icono" alt="8. Biyutería">
+                            <h5 class="card-title">8. Biyutería</h5>
+                            <p class="card-text text-muted">8 registros</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <!-- Tarjeta: 9. Accesorios de Pelo -->
+            <div class="col">
+                <a href="accesorios_pelo.html" class="text-decoration-none">
+                    <div class="card h-100 text-center card-todomoda">
+                        <div class="card-body">
+                            <img src="img/accesorios_pelo.png" class="icono" alt="9. Accesorios de Pelo">
+                            <h5 class="card-title">9. Accesorios de Pelo</h5>
+                            <p class="card-text text-muted">8 registros</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <!-- Tarjeta: 10. Cinturones -->
+            <div class="col">
+                <a href="cinturones.html" class="text-decoration-none">
+                    <div class="card h-100 text-center card-todomoda">
+                        <div class="card-body">
+                            <img src="img/Cinturones.png" class="icono" alt="10. Cinturones">
+                            <h5 class="card-title">10. Cinturones</h5>
+                            <p class="card-text text-muted">7 registros</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <!-- Tarjeta: 11. Make Up -->
+            <div class="col">
+                <a href="make_up.html" class="text-decoration-none">
+                    <div class="card h-100 text-center card-todomoda">
+                        <div class="card-body">
+                            <img src="img/make_up.png" class="icono" alt="11. Make Up">
+                            <h5 class="card-title">11. Make Up</h5>
+                            <p class="card-text text-muted">8 registros</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <!-- Tarjeta: 12. Fragancia, K-Beauty y Self-Care -->
+            <div class="col">
+                <a href="fragancia_kbeauty_selfcare.html" class="text-decoration-none">
+                    <div class="card h-100 text-center card-todomoda">
+                        <div class="card-body">
+                            <img src="img/fragancia_kbeauty_selfcare.png" class="icono" alt="12. Fragancia, K-Beauty y Self-Care">
+                            <h5 class="card-title">12. Fragancia, K-Beauty y Self-Care</h5>
+                            <p class="card-text text-muted">8 registros</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <!-- Tarjeta: 13. Papelería, Libros y Gift Card -->
+            <div class="col">
+                <a href="papeleria_libro_giftcard.html" class="text-decoration-none">
+                    <div class="card h-100 text-center card-todomoda">
+                        <div class="card-body">
+                            <img src="img/papeleria_libro_giftcard.png" class="icono" alt="13. Papelería, Libros y Gift Card">
+                            <h5 class="card-title">13. Papelería, Libros y Gift Card</h5>
+                            <p class="card-text text-muted">8 registros</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <!-- Tarjeta: 14. Invierno, Botellas y Loncheras -->
+            <div class="col">
+                <a href="invierno_botellas_loncheras.html" class="text-decoration-none">
+                    <div class="card h-100 text-center card-todomoda">
+                        <div class="card-body">
+                            <img src="img/invierno_botellas_loncheras.png" class="icono" alt="14. Invierno, Botellas y Loncheras">
+                            <h5 class="card-title">14. Invierno, Botellas y Loncheras</h5>
+                            <p class="card-text text-muted">8 registros</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <!-- Tarjeta: 15. Peluches y Tazas -->
+            <div class="col">
+                <a href="peluches_tazas.html" class="text-decoration-none">
+                    <div class="card h-100 text-center card-todomoda">
+                        <div class="card-body">
+                            <img src="img/peluches_tazas.png" class="icono" alt="15. Peluches y Tazas">
+                            <h5 class="card-title">15. Peluches y Tazas</h5>
+                            <p class="card-text text-muted">8 registros</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== PIE DE PÁGINA ========== -->
+    <!-- footer: parte de abajo. text-center = texto centrado, text-white = letra blanca,
+         py-3 = espacio arriba y abajo, mt-5 = separación con lo de arriba -->
+    <footer class="text-center text-white py-3 mt-5 footer-todomoda">
+        Página imitando a TODOMODA - Trabajo Práctico
+    </footer>
+
+    <!-- JavaScript de Bootstrap: hace funcionar el botón de las 3 rayitas del menú -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Nuestro JavaScript: decide si mostrar "Iniciar sesión" o "Cerrar sesión" -->
+    <script>
+        // Las cookies son notitas que el navegador guarda. login.php crea una llamada "nombre".
+        // document.cookie trae todas las cookies juntas en un solo texto; split las separa en una lista
+        var cookies = document.cookie.split("; ");
+
+        // for: recorre la lista, cookie por cookie
+        for (var i = 0; i < cookies.length; i++) {
+
+            // Si esta cookie empieza con "nombre=", es la que crea login.php (o sea, hay sesión iniciada)
+            if (cookies[i].indexOf("nombre=") == 0) {
+
+                // Saco el nombre (lo que viene después de "nombre=") y lo dejo legible (tildes y espacios)
+                var nombre = decodeURIComponent(cookies[i].substring(7).replace(/\+/g, " "));
+
+                // Escribo el nombre dentro del span del menú
+                document.getElementById("nombre-usuario").textContent = nombre;
+
+                // Escondo "Iniciar sesión" y "Crear cuenta" (les agrego d-none)
+                document.getElementById("menu-login").classList.add("d-none");
+                document.getElementById("menu-registro").classList.add("d-none");
+
+                // Muestro "Cerrar sesión" (le saco d-none)
+                document.getElementById("menu-logout").classList.remove("d-none");
+            }
+        }
+    </script>
+</body>
+</html>

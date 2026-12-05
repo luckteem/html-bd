@@ -1,0 +1,66 @@
+/* ============================================================
+   TODOMODA - colores y detalles propios.
+   Se carga DESPUÉS de Bootstrap, así que cambia sus colores.
+   Cómo se lee una regla:  selector { propiedad: valor; }
+   - Un punto (.nombre) apunta a todo lo que tenga class="nombre"
+   - Un espacio entre dos selectores = "lo que está adentro de"
+   ============================================================ */
+
+/* Fondo de toda la página: rosa clarito */
+body { background-color: #fff5f8; }
+
+/* ---------- MENÚ ---------- */
+/* Fondo rosa de la barra del menú */
+.navbar-todomoda { background-color: #ff8fab; }
+
+/* Letras blancas para el nombre de la tienda y para los enlaces del menú */
+.navbar-todomoda .navbar-brand,
+.navbar-todomoda .nav-link { color: white; }
+
+/* Al pasar el mouse por un enlace del menú, se subraya */
+.navbar-todomoda .nav-link:hover { text-decoration: underline; }
+
+/* ---------- PORTADA Y PIE DE PÁGINA ---------- */
+/* Franja rosa grande de arriba en el inicio */
+.portada { background-color: #ff8fab; }
+
+/* Pie de página rosa */
+.footer-todomoda { background-color: #ff8fab; }
+
+/* ---------- TÍTULOS ---------- */
+.titulo {
+    color: #ff4d6d;                  /* letra rosa fuerte */
+    border-left: 5px solid #ff8fab;  /* rayita rosa a la izquierda */
+    padding-left: 10px;              /* separa el texto de la rayita */
+    margin-bottom: 20px;             /* espacio hacia abajo */
+}
+
+/* ---------- BOTONES ---------- */
+/* Botón rosa con letra blanca */
+.btn-todomoda { background-color: #ff8fab; color: white; }
+
+/* Al pasar el mouse, el botón se pone más oscuro */
+.btn-todomoda:hover { background-color: #ff4d6d; color: white; }
+
+/* ---------- TARJETAS ---------- */
+/* Sin borde y con una sombrita rosa alrededor */
+.card-todomoda { border: none; box-shadow: 0 2px 5px #ffc2d1; }
+
+/* Al pasar el mouse, la tarjeta "sube" 4 píxeles */
+.card-todomoda:hover { transform: translateY(-4px); }
+
+/* Nombre de la categoría dentro de la tarjeta */
+.card-title { color: #ff4d6d; font-size: 16px; }
+
+/* Tamaño de las fotos de las categorías: 110x110, sin deformarse (contain) */
+.icono { width: 110px; height: 110px; object-fit: contain; }
+
+/* ---------- TABLAS ---------- */
+/* Títulos de las columnas: fondo rosa y letra blanca. !important = "este estilo manda sobre Bootstrap" */
+thead th { background-color: #ff8fab !important; color: white !important; }
+
+/* Los hashtags (#Coquette, #Y2K...) en rosa fuerte y negrita */
+.etiqueta { color: #ff4d6d; font-weight: bold; }
+
+/* Enlaces dentro de las tablas: rosa, negrita y sin subrayado */
+table a { color: #ff4d6d; font-weight: bold; text-decoration: none; }
