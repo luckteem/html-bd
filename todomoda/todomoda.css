@@ -1,0 +1,73 @@
+body {
+    background-color: #ffe6f2;
+    font-family: Arial, sans-serif;
+    color: #2b1420;
+}
+
+.navbar-todomoda,
+.footer-todomoda {
+    background-color: #ff69b4;
+}
+
+.navbar-todomoda .navbar-brand,
+.navbar-todomoda .nav-link {
+    color: #ffffff !important;
+}
+
+.navbar-todomoda .nav-link:hover {
+    text-decoration: underline;
+}
+
+.portada {
+    background: linear-gradient(135deg, #ff69b4, #ff99cc);
+}
+
+.titulo {
+    color: #d63384;
+    font-weight: bold;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.card-todomoda {
+    border: 1px solid #f7a8ce;
+    border-radius: 10px;
+    background-color: #fff8fc;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-todomoda:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 14px rgba(214, 51, 132, 0.18);
+}
+
+.card-todomoda .card-title {
+    color: #c2186b;
+}
+
+.btn-todomoda {
+    background-color: #ff69b4;
+    color: #ffffff;
+    border: none;
+}
+
+.btn-todomoda:hover {
+    background-color: #e0529a;
+    color: #ffffff;
+}
+
+.etiqueta {
+    display: inline-block;
+    background-color: #ffd1e8;
+    color: #9e1758;
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-size: 0.85em;
+    font-weight: bold;
+}
+
+.icono {
+    max-width: 110px;
+    max-height: 110px;
+    border-radius: 10px;
+}
