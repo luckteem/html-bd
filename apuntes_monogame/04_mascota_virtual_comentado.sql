@@ -1,126 +1,67 @@
--- Base de datos normalizada para el proyecto Mascota Virtual (Firulais)
-CREATE DATABASE IF NOT EXISTS mascota_virtual CHARACTER SET utf8mb4;
-USE mascota_virtual;
+// Algoritmos.cs - busquedas, ordenamiento y recursion
+namespace MascotaVirtual // espacio de nombres del proyecto
+{
+    public class Algoritmos // clase que contiene métodos de búsqueda, ordenamiento y recursividad
+    {
+        // busqueda secuencial O(n)
+        public int BuscarSecuencial(string[] n, string buscar) // recorre un arreglo de texto uno por uno hasta encontrar "buscar"
+        {
+            for (int i = 0; i < n.Length; i++) // empieza en índice 0 y avanza hasta el final del arreglo
+                if (n[i] == buscar) return i; // si coincide el elemento actual con lo buscado, devuelve su posición (índice)
+            return -1; // si terminó el bucle y no lo encontró, devuelve -1
+        }
 
--- 1. Tabla de jugadores
-CREATE TABLE IF NOT EXISTS players (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    username VARCHAR(50) NOT NULL UNIQUE,
-    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
-);
+        // busqueda binaria O(log n), solo si esta ordenado
+        public int BuscarBinaria(int[] n, int buscar) // divide el arreglo ordenado a la mitad en cada paso para buscar más rápido
+        {
+            int ini = 0, fin = n.Length - 1; // define el límite inicial (0) y final (último índice)
+            while (ini <= fin) // repite mientras el rango de búsqueda sea válido
+            {
+                int medio = (ini + fin) / 2; // calcula el índice del medio del rango actual
+                if (n[medio] == buscar) return medio; // si el valor del medio es el buscado, devuelve su índice
+                if (n[medio] < buscar) ini = medio + 1; // si es menor, descarta la mitad izquierda y busca a la derecha
+                else fin = medio - 1; // si es mayor, descarta la mitad derecha y busca a la izquierda
+            }
+            return -1; // si no lo encontró en el arreglo, devuelve -1
+        }
 
--- 2. Tabla de mascotas (relacionada con players mediante id_player)
-CREATE TABLE IF NOT EXISTS pets (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    id_player INT NOT NULL,
-    name VARCHAR(50) NOT NULL,
-    hunger INT NOT NULL DEFAULT 80,
-    energy INT NOT NULL DEFAULT 80,
-    happiness INT NOT NULL DEFAULT 80,
-    hygiene INT NOT NULL DEFAULT 80,
-    health INT NOT NULL DEFAULT 80,
-    FOREIGN KEY (id_player) REFERENCES players(id)
-);
+        // burbuja O(n2)
+        public void Burbuja(int[] n) // ordena de menor a mayor comparando pares vecinos e intercambiándolos
+        {
+            for (int i = 0; i < n.Length - 1; i++) // controla la cantidad de pasadas sobre el arreglo
+                for (int j = 0; j < n.Length - 1 - i; j++) // compara elementos adyacentes (los mayores van "subiendo" al final)
+                    if (n[j] > n[j + 1]) { int a = n[j]; n[j] = n[j + 1]; n[j + 1] = a; } // intercambia n[j] y n[j+1] usando una variable temporal "a"
+        }
 
--- 3. Tabla de sesiones de juego
-CREATE TABLE IF NOT EXISTS sessions (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    id_player INT NOT NULL,
-    started_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    ended_at DATETIME NULL,
-    FOREIGN KEY (id_player) REFERENCES players(id)
-);
+        // ordenamiento por insercion O(n2)
+        public void Insercion(int[] n) // ordena tomando cada elemento y ubicándolo en su lugar correcto dentro de la parte ya ordenada
+        {
+            for (int i = 1; i < n.Length; i++) // empieza desde el segundo elemento (índice 1)
+            {
+                int aux = n[i]; // guarda el valor actual a insertar
+                int j = i - 1; // apunta al elemento inmediatamente anterior
+                while (j >= 0 && n[j] > aux) { n[j + 1] = n[j]; j--; } // desplaza hacia la derecha los números mayores que "aux"
+                n[j + 1] = aux; // inserta "aux" en el hueco que quedó libre
+            }
+        }
 
--- 4. Historial de acciones realizadas sobre la mascota (auditoría / log)
-CREATE TABLE IF NOT EXISTS actions_log (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    id_player INT NOT NULL,
-    id_pet INT NOT NULL,
-    id_session INT NOT NULL,
-    action_type VARCHAR(30) NOT NULL, -- 'ALIMENTAR', 'JUGAR', 'LIMPIAR', 'DORMIR'
-    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (id_player) REFERENCES players(id),
-    FOREIGN KEY (id_pet) REFERENCES pets(id),
-    FOREIGN KEY (id_session) REFERENCES sessions(id)
-);
+        // ordenamiento por seleccion O(n2)
+        public void Seleccion(int[] n) // en cada vuelta busca el valor más chico restante y lo pone en su posición
+        {
+            for (int i = 0; i < n.Length - 1; i++) // recorre cada posición donde irá el siguiente mínimo
+            {
+                int menor = i; // asume inicialmente que el menor está en la posición "i"
+                for (int j = i + 1; j < n.Length; j++) // revisa el resto del arreglo buscando un número más chico
+                    if (n[j] < n[menor]) menor = j; // actualiza "menor" si encuentra un valor más bajo
+                int aux = n[i]; n[i] = n[menor]; n[menor] = aux; // intercambia el elemento actual con el menor encontrado
+            }
+        }
 
--- Datos iniciales de prueba
-INSERT IGNORE INTO players (id, username) VALUES (1, 'Luciana');
-INSERT IGNORE INTO pets (id, id_player, name) VALUES (1, 1, 'Firulais');
-INSERT IGNORE INTO sessions (id, id_player) VALUES (1, 1);
-
--- Stored Procedures (Procedimientos Almacenados) con validación de límites 0..100
-
-DELIMITER $$
-
-DROP PROCEDURE IF EXISTS sp_alimentar$$
-CREATE PROCEDURE sp_alimentar(
-    IN p_id_player INT,
-    IN p_id_pet INT,
-    IN p_id_session INT
-)
-BEGIN
-    -- Actualiza las estadísticas evitando que superen 100 (LEAST) o bajen de 0 (GREATEST)
-    UPDATE pets
-    SET hunger    = LEAST(100, hunger + 20),
-        happiness = LEAST(100, happiness + 5),
-        hygiene   = GREATEST(0, hygiene - 5),
-        health    = ROUND((LEAST(100, hunger + 20) + energy + LEAST(100, happiness + 5) + GREATEST(0, hygiene - 5)) / 4)
-    WHERE id = p_id_pet AND id_player = p_id_player;
-
-    -- Registra la acción en el historial actions_log
-    INSERT INTO actions_log (id_player, id_pet, id_session, action_type, created_at)
-    VALUES (p_id_player, p_id_pet, p_id_session, 'ALIMENTAR', NOW());
-END$$
-
-DROP PROCEDURE IF EXISTS sp_jugar$$
-CREATE PROCEDURE sp_jugar(
-    IN p_id_player INT,
-    IN p_id_pet INT,
-    IN p_id_session INT
-)
-BEGIN
-    UPDATE pets
-    SET happiness = LEAST(100, happiness + 20),
-        energy    = GREATEST(0, energy - 15),
-        hunger    = GREATEST(0, hunger - 10),
-        hygiene   = GREATEST(0, hygiene - 10)
-    WHERE id = p_id_pet AND id_player = p_id_player AND energy >= 15;
-
-    INSERT INTO actions_log (id_player, id_pet, id_session, action_type, created_at)
-    VALUES (p_id_player, p_id_pet, p_id_session, 'JUGAR', NOW());
-END$$
-
-DROP PROCEDURE IF EXISTS sp_limpiar$$
-CREATE PROCEDURE sp_limpiar(
-    IN p_id_player INT,
-    IN p_id_pet INT,
-    IN p_id_session INT
-)
-BEGIN
-    UPDATE pets
-    SET hygiene   = LEAST(100, hygiene + 30),
-        happiness = LEAST(100, happiness + 5)
-    WHERE id = p_id_pet AND id_player = p_id_player;
-
-    INSERT INTO actions_log (id_player, id_pet, id_session, action_type, created_at)
-    VALUES (p_id_player, p_id_pet, p_id_session, 'LIMPIAR', NOW());
-END$$
-
-DROP PROCEDURE IF EXISTS sp_dormir$$
-CREATE PROCEDURE sp_dormir(
-    IN p_id_player INT,
-    IN p_id_pet INT,
-    IN p_id_session INT
-)
-BEGIN
-    UPDATE pets
-    SET energy = LEAST(100, energy + 30),
-        hunger = GREATEST(0, hunger - 10)
-    WHERE id = p_id_pet AND id_player = p_id_player;
-
-    INSERT INTO actions_log (id_player, id_pet, id_session, action_type, created_at)
-    VALUES (p_id_player, p_id_pet, p_id_session, 'DORMIR', NOW());
-END$$
-
-DELIMITER ;
+        // recursion: se llama a si misma
+        public int SumarFelicidad(int[] f, int n) // suma los primeros "n" elementos del arreglo "f" de forma recursiva
+        {
+            if (n <= 0) return 0; // caso base: si no quedan elementos por sumar, corta la recursión devolviendo 0
+            return f[n - 1] + SumarFelicidad(f, n - 1); // suma el elemento actual y vuelve a llamarse con "n - 1"
+        }
+    } // cierra la clase Algoritmos
+} // cierra el namespace MascotaVirtual
