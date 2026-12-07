@@ -13,6 +13,7 @@ namespace MascotaVirtual // espacio de nombres del proyecto
         {
             using (StreamWriter w = new StreamWriter("backup.txt", true)) // abre o crea "backup.txt" en modo agregar ("true") y lo cierra al salir del bloque
                 w.WriteLine(DateTime.Now + " - " + texto); // escribe la fecha/hora actual junto con el texto recibido
+        // devulve: 07/12/2026 09:40:15 - La mascota fue alimentada
         }
 
         // CREATE: jugador
