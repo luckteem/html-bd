@@ -16,7 +16,6 @@ namespace MascotaVirtual // espacio de nombres del proyecto
         Mascota mascota = new Mascota("firulais"); // crea la mascota inicial llamada "firulais"
         Estructuras datos = new Estructuras(); // crea el objeto con arreglos, pila, cola y lista
         Guardado guardado = new Guardado(); // crea el objeto para guardar en TXT y MySQL
-        Algoritmos algoritmos = new Algoritmos(); // instancia de algoritmos (declarada, aunque acá no se invoca)
 
         float tiempo = 0, tiempoAccesorio = 0; // contadores de tiempo en segundos para el paso del tiempo y la duración del accesorio
         int accesorio = -1, salto = 0; // "accesorio" (-1 sin accesorio) y altura actual del "salto"
@@ -67,7 +66,7 @@ namespace MascotaVirtual // espacio de nombres del proyecto
             mascota.salud += datos.efectos[id, 4]; // aplica efecto en salud
             mascota.Limitar(); // asegura que ningún valor baje de 0 ni supere 100
 
-            datos.historial.Push(datos.acciones[id]); // apila el nombre de la acción en el historial (Stack)
+           
             datos.logs.AddLast(datos.acciones[id]); // agrega la acción al final de la lista enlazada (LinkedList)
             guardado.GuardarTxt(datos.acciones[id]); // escribe la acción en backup.txt
 
